@@ -49,6 +49,48 @@ namespace AltstuLab4
             Console.WriteLine("10. Использование using statement (IDisposable):");
             DemonstrateUsingStatement();
             Console.WriteLine();
+            
+            Console.WriteLine("=== Демонстрация работы C# версии лабораторной 6 ===\n");
+            
+            Console.WriteLine("1. Наследование и производные классы:");
+            DemonstrateInheritance();
+            Console.WriteLine();
+            
+            Console.WriteLine("2. Использование protected модификатора:");
+            DemonstrateProtectedMembers();
+            Console.WriteLine();
+            
+            Console.WriteLine("3. Переопределение методов (с base и без):");
+            DemonstrateMethodOverriding();
+            Console.WriteLine();
+            
+            Console.WriteLine("4. Виртуальные функции:");
+            DemonstrateVirtualFunctions();
+            Console.WriteLine();
+            
+            Console.WriteLine("5. Клонирование (поверхностное и глубокое):");
+            DemonstrateCloning();
+            Console.WriteLine();
+            
+            Console.WriteLine("6. Вызов конструктора базового класса:");
+            DemonstrateBaseConstructor();
+            Console.WriteLine();
+            
+            Console.WriteLine("7. Абстрактный класс:");
+            DemonstrateAbstractClass();
+            Console.WriteLine();
+            
+            Console.WriteLine("8. Присваивание от базового класса:");
+            DemonstrateDerivedAssignment();
+            Console.WriteLine();
+            
+            Console.WriteLine("9. Запрет копирования:");
+            DemonstrateNonCopyable();
+            Console.WriteLine();
+            
+            Console.WriteLine("10. Виртуальный Dispose (IDisposable):");
+            DemonstrateVirtualDispose();
+            Console.WriteLine();
         }
 
         private static void DemonstrateStaticInitialization()
@@ -418,6 +460,216 @@ namespace AltstuLab4
             {
                 if (File.Exists(tempFile2)) File.Delete(tempFile2);
                 if (File.Exists(tempFile3)) File.Delete(tempFile3);
+            }
+        }
+        
+        // ========== Демонстрации для Lab 6 ==========
+        
+        private static void DemonstrateInheritance()
+        {
+            // Создание объектов производных классов
+            var strength = new StrengthExercise("str001", "Приседания", 3, 10, 80.0);
+            var cardio = new CardioExercise("card001", "Бег", 5.0, 10.0);
+            
+            Console.WriteLine($"  StrengthExercise: {strength.GetDescription()}");
+            Console.WriteLine($"  CardioExercise: {cardio.GetDescription()}");
+            
+            // Демонстрация полиморфизма - работа с базовым классом
+            BaseExercise[] exercises = { strength, cardio };
+            Console.WriteLine("  Полиморфизм через массив базового класса:");
+            foreach (var exercise in exercises)
+            {
+                Console.WriteLine($"    {exercise.GetDescription()}");
+            }
+        }
+        
+        private static void DemonstrateProtectedMembers()
+        {
+            var strength = new StrengthExercise("str002", "Жим лежа", 4, 8, 100.0);
+            
+            // Доступ к protected полям через публичные методы
+            Console.WriteLine($"  Упражнение: {strength.Name}");
+            Console.WriteLine($"  Категория (через protected): {strength.GetCategory()}");
+            Console.WriteLine($"  Уровень сложности (через protected): {strength.GetDifficultyLevel()}");
+            
+            // Демонстрация доступа к protected через метод производного класса
+            strength.UpdateCategory("powerlifting");
+            Console.WriteLine($"  Категория обновлена через protected метод: {strength.GetCategory()}");
+        }
+        
+        private static void DemonstrateMethodOverriding()
+        {
+            var strength = new StrengthExercise("str003", "Становая тяга", 5, 5, 120.0);
+            var cardio = new CardioExercise("card002", "Велосипед", 20.0, 25.0);
+            
+            Console.WriteLine("  Переопределение С вызовом base:");
+            Console.WriteLine($"    StrengthExercise.GetInstructions(): {strength.GetInstructions()}");
+            
+            Console.WriteLine("  Переопределение БЕЗ вызова base:");
+            Console.WriteLine($"    CardioExercise.GetInstructions(): {cardio.GetInstructions()}");
+            Console.WriteLine($"    CardioExercise.GetDescription(): {cardio.GetDescription()}");
+            
+            // Демонстрация нового метода без переопределения
+            Console.WriteLine($"    StrengthExercise.GetWorkoutDetails(): {strength.GetWorkoutDetails()}");
+        }
+        
+        private static void DemonstrateVirtualFunctions()
+        {
+            var athlete = new AthleteAccount("acc_virt", "Тестовый спортсмен", GoalCode.Bulk);
+            athlete.AddGear("barbell");
+            
+            BaseExercise strength = new StrengthExercise("str004", "Жим стоя", 3, 12, 40.0);
+            BaseExercise cardio = new CardioExercise("card003", "Плавание", 1.0, 2.0);
+            
+            Console.WriteLine("  Вызов виртуальной функции через невиртуальную функцию базового класса:");
+            Console.WriteLine($"    Strength: {strength.PerformCheck(athlete)}");
+            Console.WriteLine($"    Cardio: {cardio.PerformCheck(athlete)}");
+            
+            Console.WriteLine("  Вызов виртуальной функции напрямую:");
+            Console.WriteLine($"    Strength.CanPerform(): {strength.CanPerform(athlete)}");
+            Console.WriteLine($"    Cardio.CanPerform(): {cardio.CanPerform(athlete)}");
+            
+            Console.WriteLine("  Демонстрация полиморфизма через указатели базового класса:");
+            BaseExercise[] exercises = { strength, cardio };
+            foreach (var exercise in exercises)
+            {
+                // Виртуальная функция вызывается правильно благодаря полиморфизму
+                Console.WriteLine($"    {exercise.GetDescription()}");
+            }
+            
+            // Демонстрация, что произойдет, если метод не виртуальный
+            Console.WriteLine("  Если метод не виртуальный - вызывается версия базового класса");
+            Console.WriteLine($"    (в C# все методы по умолчанию не виртуальные, нужен virtual/override)");
+        }
+        
+        private static void DemonstrateCloning()
+        {
+            var strength = new StrengthExercise("str005", "Подтягивания", 4, 10, 0.0);
+            var wrapper = new ExerciseWrapper(strength);
+            wrapper.Tags.Add("upper body");
+            wrapper.Tags.Add("pull");
+            wrapper.Metadata["difficulty"] = "intermediate";
+            
+            Console.WriteLine("  Оригинальный объект:");
+            Console.WriteLine($"    {wrapper}");
+            Console.WriteLine($"    Tags count: {wrapper.Tags.Count}");
+            
+            // Поверхностное клонирование
+            var shallowClone = wrapper.ShallowClone();
+            shallowClone.Tags.Add("modified");
+            
+            Console.WriteLine("  После поверхностного клонирования:");
+            Console.WriteLine($"    Оригинал Tags count: {wrapper.Tags.Count} (изменился!)");
+            Console.WriteLine($"    Клон Tags count: {shallowClone.Tags.Count}");
+            Console.WriteLine("    Поверхностное клонирование копирует ссылки на коллекции");
+            
+            // Глубокое клонирование
+            var deepClone = wrapper.DeepClone();
+            deepClone.Tags.Add("deep modified");
+            
+            Console.WriteLine("  После глубокого клонирования:");
+            Console.WriteLine($"    Оригинал Tags count: {wrapper.Tags.Count} (не изменился)");
+            Console.WriteLine($"    Глубокий клон Tags count: {deepClone.Tags.Count}");
+            Console.WriteLine("    Глубокое клонирование создает новые коллекции");
+        }
+        
+        private static void DemonstrateBaseConstructor()
+        {
+            // Демонстрация вызова конструктора базового класса через base()
+            var strength = new StrengthExercise("str006", "Отжимания", 3, 15, 0.0);
+            var cardio = new CardioExercise("card004", "Спринт", 0.1, 30.0);
+            
+            Console.WriteLine("  StrengthExercise создан с вызовом base(id, name, 'strength'):");
+            Console.WriteLine($"    {strength.GetDescription()}");
+            
+            Console.WriteLine("  CardioExercise создан с вызовом base(id, name, 'cardio'):");
+            Console.WriteLine($"    {cardio.GetDescription()}");
+            
+            // Демонстрация через AdvancedTrainingSession
+            var advancedSession = new AdvancedTrainingSession("adv001", "Advanced Session");
+            Console.WriteLine($"  AdvancedTrainingSession создан с вызовом base(sessionId, title):");
+            Console.WriteLine($"    SessionId: {advancedSession.SessionId}, Title: {advancedSession.Title}");
+        }
+        
+        private static void DemonstrateAbstractClass()
+        {
+            // Нельзя создать экземпляр абстрактного класса
+            // BaseExercise exercise = new BaseExercise("id", "name", "cat"); // Ошибка компиляции
+            
+            Console.WriteLine("  Абстрактный класс BaseExercise нельзя инстанцировать напрямую");
+            Console.WriteLine("  Можно создать только производные классы:");
+            
+            BaseExercise strength = new StrengthExercise("str007", "Тяга", 3, 8, 60.0);
+            BaseExercise cardio = new CardioExercise("card005", "Ходьба", 5.0, 6.0);
+            
+            Console.WriteLine($"    {strength.GetDescription()}");
+            Console.WriteLine($"    {cardio.GetDescription()}");
+            
+            // Демонстрация абстрактного метода
+            var athlete = new AthleteAccount("acc_abs", "Тест", GoalCode.Health);
+            athlete.AddGear("barbell");
+            
+            Console.WriteLine("  Абстрактный метод CanPerform реализован в производных классах:");
+            Console.WriteLine($"    Strength.CanPerform(): {strength.CanPerform(athlete)}");
+            Console.WriteLine($"    Cardio.CanPerform(): {cardio.CanPerform(athlete)}");
+        }
+        
+        private static void DemonstrateDerivedAssignment()
+        {
+            // В C# нет перегрузки оператора присваивания, но можно сделать метод
+            var baseExercise = new StrengthExercise("str008", "Базовое упражнение", 3, 10, 50.0);
+            baseExercise.SetDifficultyLevel(5);
+            
+            var derivedExercise = new StrengthExercise("str009", "Производное упражнение", 4, 12, 70.0);
+            
+            Console.WriteLine("  До присваивания:");
+            Console.WriteLine($"    Base difficulty: {baseExercise.GetDifficultyLevel()}");
+            Console.WriteLine($"    Derived difficulty: {derivedExercise.GetDifficultyLevel()}");
+            
+            // Присваивание через метод
+            derivedExercise.AssignFrom(baseExercise);
+            
+            Console.WriteLine("  После AssignFrom (копирование difficulty от базового класса):");
+            Console.WriteLine($"    Derived difficulty: {derivedExercise.GetDifficultyLevel()}");
+        }
+        
+        private static void DemonstrateNonCopyable()
+        {
+            NonCopyableSession.DemonstrateNonCopyable();
+            
+            var session = new NonCopyableSession("nc002", "Test Session");
+            Console.WriteLine($"    Создан новый экземпляр: {session}");
+            Console.WriteLine("    Копирование запрещено через private конструктор копирования");
+        }
+        
+        private static void DemonstrateVirtualDispose()
+        {
+            Console.WriteLine("  Демонстрация виртуального Dispose (IDisposable):");
+            
+            // Использование using для автоматического вызова Dispose
+            using (var advancedSession = new AdvancedTrainingSession("adv002", "Disposable Session"))
+            {
+                advancedSession.AddNote("Первая заметка");
+                advancedSession.AddNote("Вторая заметка");
+                Console.WriteLine($"    Сессия создана: {advancedSession.SessionId}");
+                Console.WriteLine($"    Заметок добавлено: {advancedSession.Notes.Count}");
+            } // Dispose вызывается автоматически здесь
+            
+            Console.WriteLine("    Dispose вызван автоматически через using statement");
+            
+            // Демонстрация явного вызова Dispose
+            var session2 = new AdvancedTrainingSession("adv003", "Manual Dispose");
+            session2.AddNote("Заметка");
+            session2.Dispose();
+            
+            // Попытка использовать после Dispose должна выбросить исключение
+            try
+            {
+                session2.AddNote("Это должно вызвать исключение");
+            }
+            catch (ObjectDisposedException)
+            {
+                Console.WriteLine("    ObjectDisposedException перехвачен - Dispose работает корректно");
             }
         }
     }

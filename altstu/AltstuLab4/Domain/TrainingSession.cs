@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace AltstuLab4.Domain
 {
-    public sealed class TrainingSession
+    public class TrainingSession
     {
         public enum SessionState
         {
