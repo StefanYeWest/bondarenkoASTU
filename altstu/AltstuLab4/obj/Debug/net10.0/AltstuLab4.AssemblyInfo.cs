@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AltstuLab4")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b760f70726f12ce018b253a504f866ceaf099ff")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a7af2addf9de2b5ce1cc390e0ae287e43c25ae1")]
 [assembly: System.Reflection.AssemblyProductAttribute("AltstuLab4")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AltstuLab4")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
